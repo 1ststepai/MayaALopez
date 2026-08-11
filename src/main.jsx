@@ -27,7 +27,7 @@ function Header() {
 function Hero() {
   return <section className="hero" id="top"><div className="hero__copy">
     <h1>Buying or Selling in North Central New Jersey?</h1>
-    <p>Talk with Maya before you make your next move. Get local guidance on pricing, neighborhoods, timing, and your next best step.</p>
+    <p>Get practical help comparing neighborhoods, preparing an offer, positioning a home for sale, evaluating terms, and staying organized through closing.</p>
     <div className="actions"><Button href="/book">Book a Free 15-Minute Call</Button><Button href="#contact" variant="outline">Get a Home Value Review</Button></div>
     <small>Maya Lopez <i /> Turpin Realtors <i /> North Central New Jersey Real Estate</small>
   </div><div className="hero__media"><img src="/images/maya-lopez-headshot.png" alt="Maya Lopez, Sales Associate with Turpin Realtors" /></div></section>;
@@ -51,9 +51,9 @@ function Services() {
   </section>;
 }
 
-const reasons = ["Local North Central New Jersey market guidance", "Backed by Turpin Realtors", "Personalized buyer and seller strategy", "Clear communication from first conversation to closing", "Support for homeowners, families, relocations, and first-time buyers"];
+const reasons = ["Neighborhood and property tradeoffs", "Home preparation, pricing, and positioning", "Offer terms and negotiation decisions", "Inspection, appraisal, and financing milestones", "Clear communication through closing"];
 
-function Trust() { return <section className="trust"><h2>Why Work With Maya</h2><div className="trust__grid">{reasons.map((x) => <div key={x}><Check aria-hidden="true" /><p>{x}</p></div>)}</div></section>; }
+function Trust() { return <section className="trust"><h2>Practical Guidance for the Decisions That Matter</h2><div className="trust__grid">{reasons.map((x) => <div key={x}><Check aria-hidden="true" /><p>{x}</p></div>)}</div></section>; }
 
 function Process() { return <section className="process"><h2>Your Next Step Is Simple</h2><div className="steps"><div><b>1.</b><h3>Book a quick call</h3><p>Pick a time that works for you.</p></div><div><b>2.</b><h3>Share your goals</h3><p>Tell Maya what you’re planning.</p></div><div><b>3.</b><h3>Get a clear plan</h3><p>Leave with practical next steps.</p></div></div><Button href="/book" variant="forest">Let’s Get Started</Button></section>; }
 
@@ -67,11 +67,10 @@ function ContactForm() {
     const response = await fetch(siteConfig.contactEndpoint, { method: "POST", body: new FormData(event.currentTarget), headers: { Accept: "application/json" } });
     if (response.ok) { event.currentTarget.reset(); setStatus("Thank you. Your message was sent successfully."); } else setStatus("Your message could not be sent. Please try again.");
   }
-  return <section className="contact" id="contact"><div className="contact__intro"><h2>Ask Maya a Question</h2><p>Share where you are in the process. Maya will follow up personally to help you identify your next best step.</p></div><form onSubmit={submit}>
-    <label>Name<input name="name" autoComplete="name" required /></label><label>Email<input name="email" type="email" autoComplete="email" required /></label><label>Phone<input name="phone" type="tel" autoComplete="tel" /></label>
-    <label>Are you buying, selling, or both?<select name="interest" defaultValue=""><option value="" disabled>Select one</option><option>Buying</option><option>Selling</option><option>Both</option><option>Relocating</option><option>Just exploring</option></select></label>
-    <label>Town or area of interest<input name="area" placeholder="e.g. Randolph, Morristown, Chester" /></label><label>Timeline<select name="timeline" defaultValue=""><option value="" disabled>Select your timeline</option><option>0–3 months</option><option>3–6 months</option><option>6–12 months</option><option>More than a year</option><option>Not sure yet</option></select></label>
-    <label className="wide">Message<textarea name="message" rows="5" placeholder="How can Maya help you?" /></label><button className="button button--forest wide" type="submit">Ask Maya a Question <ArrowRight size={18} /></button>{status && <p className="form-status wide" role="status">{status}</p>}
+  return <section className="contact" id="contact"><div className="contact__intro"><h2>Ask Maya a Question</h2><p>Choose what you need help with. Maya will follow up personally, or you can call <a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a>.</p></div><form onSubmit={submit}>
+    <label>Name<input name="name" autoComplete="name" required /></label><label>Email<input name="email" type="email" autoComplete="email" required /></label>
+    <label className="wide">How can Maya help?<select name="interest" defaultValue="" required><option value="" disabled>Select one</option><option>Buying a home</option><option>Selling a home</option><option>Home value review</option><option>Relocating</option><option>General question</option></select></label>
+    <label className="wide">Anything you’d like Maya to know? <span className="optional">Optional</span><textarea name="message" rows="4" placeholder="Add a short note if helpful." /></label><button className="button button--forest wide" type="submit">Send My Question <ArrowRight size={18} /></button>{status && <p className="form-status wide" role="status">{status}</p>}
   </form></section>;
 }
 
